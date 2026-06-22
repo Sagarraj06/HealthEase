@@ -15,7 +15,18 @@ connectCloudinary()
 
 // middlewares
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:5174',
+        'http://localhost:3000',
+        'http://127.0.0.1:5173',
+        'http://127.0.0.1:5174'
+    ],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'token', 'dtoken', 'atoken']
+}))
 
 // api endpoints
 app.use("/api/user", userRouter)
@@ -27,3 +38,9 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => console.log(`Server started on PORT:${port}`))
+
+
+
+
+// 2dL0iBq6XZ4zcJwK
+// sr8936050368_db_user
